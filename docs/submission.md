@@ -1,5 +1,9 @@
 # Submission text
 
+Live app: https://hesonayellow.streamlit.app/
+
+Code: https://github.com/12Jheap/hes-on-a-yellow
+
 ## Short description
 
 He's On a Yellow answers a question managers face at half-time: your defender is booked, so do you take him off?

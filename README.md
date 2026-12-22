@@ -2,6 +2,8 @@
 
 **Should you take off a booked player at half-time?**
 
+**Try it: [hesonayellow.streamlit.app](https://hesonayellow.streamlit.app/)**
+
 A football decision tool that weighs the risk of a second yellow card against the cost of a weaker
 replacement. You describe the situation, and it answers "Leave him on", "Take him off" or "Too close to call".
 
