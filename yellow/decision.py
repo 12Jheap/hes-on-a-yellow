@@ -15,7 +15,6 @@ from yellow import DATA
 POSITIONS = ["Centre-back", "Full-back", "Midfielder", "Winger", "Forward"]
 FEATURES = ["Full-back", "Midfielder", "Winger", "Forward", "fouls", "minute", "since", "trailing", "leading",
             "season_2015_16"]
-SEASON = 38  # full matches; used only to put the quality gap in familiar units
 
 LEAVE, OFF, CLOSE = "Leave him on", "Take him off", "Too close to call"
 
@@ -98,6 +97,16 @@ def verdict(low, high, gap):
     if gap > high:
         return LEAVE
     return CLOSE
+
+
+def quality_gap(starter, replacement, extra_conceded=0.0):
+    """How much worse the team is with the replacement, in goals per 90 minutes.
+
+    `starter` and `replacement` are each player's goals + assists per 90. `extra_conceded` is how
+    many more goals the team would let in, which goals and assists can't show. Negative means
+    the replacement makes the team better.
+    """
+    return round(starter - replacement + extra_conceded, 4)
 
 
 def decide(params, position, booked, fouls, gd, gap, now=45.0, old=False):

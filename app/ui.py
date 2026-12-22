@@ -6,7 +6,7 @@ import pandas as pd
 import streamlit as st
 
 from yellow import DATA, ROOT
-from yellow.decision import POSITIONS, SEASON, Params, decide
+from yellow.decision import POSITIONS, Params, decide, quality_gap
 
 INK, MUTED, RULE = "#1D2433", "#566072", "#C9D0DB"
 YELLOW, RED, BLUE = "#FFD21F", "#C8102E", "#1F4FB8"
@@ -14,8 +14,9 @@ YELLOW, RED, BLUE = "#FFD21F", "#C8102E", "#1F4FB8"
 SCORES = {"Losing": -1, "Level": 0, "Winning": 1}
 FOULS = ["0", "1", "2", "3", "4", "5+"]
 RATES = {"Matches since 2016": False, "Men's top leagues, 2015/16": True}
-DEFAULTS = dict(position="Centre-back", booked=30, fouls="2", score="Level", gap=2.0, rates="Matches since 2016")
-SCALE_MAX = 6.0
+DEFAULTS = dict(position="Centre-back", booked=30, fouls="2", score="Level", rates="Matches since 2016",
+                starter=0.10, replacement=0.05, conceded=0.0)
+SCALE_MAX = 0.15  # goals per 90
 
 CSS = f"""
 <style>
@@ -85,9 +86,9 @@ def card(verdict, why):
 
 
 def scale(even, gap):
-    """Bar from "as good" to "much worse", split where the answer changes. Goals a season."""
-    lo, hi = (100 * min(x * SEASON, SCALE_MAX) / SCALE_MAX for x in (even[0], even[2]))
-    pin = 100 * min(gap, SCALE_MAX) / SCALE_MAX
+    """Bar from "as good" to "much worse", split where the answer changes. Goals per 90."""
+    lo, hi = (100 * min(x, SCALE_MAX) / SCALE_MAX for x in (even[0], even[2]))
+    pin = 100 * min(max(gap, 0), SCALE_MAX) / SCALE_MAX
     side = f"left:{pin:.2f}%" if pin < 60 else f"right:{100 - pin:.2f}%"
     st.html(
         f'<div class="scale"><div class="pin"><span style="{side}">Your replacement</span>'
@@ -95,7 +96,7 @@ def scale(even, gap):
         f'<div class="off" style="width:{lo:.2f}%"></div>'
         f'<div class="mid" style="width:{hi - lo:.2f}%"></div>'
         f'<div class="on"></div></div>'
-        f'<div class="ends"><span>Just as good</span><span>{SCALE_MAX:.0f} goals a season worse</span></div>'
+        f'<div class="ends"><span>As good or better</span><span>{SCALE_MAX:.2f} goals per 90 worse, or more</span></div>'
         '<div class="key"><span><i class="off"></i>Take him off</span><span><i class="mid"></i>Too close to call</span>'
         '<span><i class="on"></i>Leave him on</span></div></div>')
 
@@ -113,11 +114,28 @@ def situation_inputs():
                 "average, so the average is used for everyone.")
 
 
+def gap():
+    s = st.session_state
+    return quality_gap(s.starter, s.replacement, s.conceded)
+
+
+def describe_gap(g):
+    if g > 0:
+        return f"{g:.2f} goals per 90 worse than the starter"
+    return "as good as the starter" if g == 0 else f"{-g:.2f} goals per 90 better than the starter"
+
+
 def gap_input():
-    st.slider("How much worse is the replacement?", 0.0, SCALE_MAX, step=0.1, key="gap",
-              format="%.1f goals a season",
-              help="Goals your team would lose over a 38-game season if the replacement started every "
-                   "match instead of him. 0 means just as good.")
+    a, b = st.columns(2)
+    help_ = "Add his goals and assists this season, divide by his minutes, and multiply by 90. Most stats sites list it."
+    a.number_input("Starter's goals + assists per 90", 0.0, 3.0, step=0.01, format="%.2f", key="starter", help=help_)
+    b.number_input("Replacement's goals + assists per 90", 0.0, 3.0, step=0.01, format="%.2f", key="replacement",
+                   help=help_)
+    st.number_input("Extra goals conceded per 90 with the replacement (optional)", -2.0, 2.0, step=0.01, format="%.2f",
+                    key="conceded",
+                    help="Goals and assists don't measure defending. If the replacement is a weaker defender, enter how "
+                         "many more goals you expect to let in per 90 minutes. Use a minus number if he is stronger.")
+    st.html(f'<p class="note">That makes the replacement {describe_gap(gap())}.</p>')
 
 
 def rate_input():
@@ -128,7 +146,7 @@ def rate_input():
 
 def call_at(now=45.0):
     s = st.session_state
-    return decide(params(), s.position, s.booked, int(s.fouls[0]), SCORES[s.score], s.gap / SEASON,
+    return decide(params(), s.position, s.booked, int(s.fouls[0]), SCORES[s.score], gap(),
                   now=now, old=RATES[s.rates])
 
 

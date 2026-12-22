@@ -1,7 +1,7 @@
 import numpy as np
 import pytest
 
-from yellow.decision import CLOSE, LEAVE, OFF, POSITIONS, Params, block_grid, decide, second_yellow_path, verdict
+from yellow.decision import CLOSE, LEAVE, OFF, POSITIONS, Params, block_grid, decide, quality_gap, second_yellow_path, verdict
 from yellow.words import explain, one_in
 
 
@@ -63,12 +63,18 @@ def test_shipped_model_behaves_sensibly(params):
 
 def test_every_verdict_gets_a_sentence(params):
     seen = set()
-    for gap in (0, 0.005, 0.018, 0.022, 0.05, 0.5):
+    for gap in (-0.2, 0, 0.005, 0.018, 0.022, 0.05, 0.5):
         call = decide(params, "Centre-back", 30, 2, 0, gap)
         text = explain(call)
         assert text.endswith(".") and text.count(". ") == 0
         seen.add(call.verdict)
     assert seen == {OFF, CLOSE, LEAVE}
+
+
+def test_quality_gap():
+    assert quality_gap(0.10, 0.05) == 0.05
+    assert quality_gap(0.10, 0.10, 0.03) == 0.03
+    assert quality_gap(0.05, 0.20) == -0.15
 
 
 def test_one_in():

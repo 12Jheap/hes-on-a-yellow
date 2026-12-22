@@ -12,7 +12,7 @@ A solo entry for the AQX Sports Analytics Data Bowl 5.0.
 ## The answer
 
 Usually, leave him on. Taking a booked player off at half-time pays only if the replacement is almost as
-good: within roughly 0.5 to 0.9 goals over a 38-game season, depending on the player and the match situation.
+good: within roughly 0.01 to 0.03 goals per 90 minutes, depending on the player and the match situation.
 
 | 3,564 matches, July 2015 to July 2025 | |
 |---|---|
@@ -74,7 +74,8 @@ Take him off if risk cost > replacement cost
    booking onwards. Inputs: position, fouls so far, minute, time since the booking and score.
 2. **Goals lost playing with ten** (`pipeline/red_cost.py`). Each of 408 second-half red cards is matched to
    games at the same minute and score, from the same side (home or away), that stayed 11 v 11.
-3. **Replacement quality.** The user sets this, in goals over a 38-game season.
+3. **Replacement quality.** The difference between the two players' goals + assists per 90, which the user looks up,
+   plus an optional figure for extra goals conceded, because goals and assists say little about defenders.
 4. **Uncertainty** (`pipeline/model.py`). Whole matches are resampled 1,000 times, refitting both parts each time.
    If the replacement falls inside the 95% range of the break-even point, the answer is "Too close to call".
 
@@ -116,6 +117,8 @@ though from just 2 substitutions to 6. The move to five substitutes from 2020 ma
 
 - **Managers may already remove the riskiest players**, which would make the true risk higher than the data shows.
 - **The cost of caution isn't included.** Booked players commit 14% fewer fouls after half-time, which may hurt the team.
+- **Goals and assists are a rough guide to quality.** They miss defending, pressing and passing, and can overstate a gap
+  because one goal can count for two players (the scorer and the assister).
 - **It doesn't know the match-up.** A centre-back facing a quick winger could be a much bigger risk.
 - **Suspensions are ignored.** A red card also costs future matches.
 - **The data is uneven.** The only full seasons of men's top-league football are from 2015/16, so nobody can tell from

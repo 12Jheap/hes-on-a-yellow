@@ -2,7 +2,7 @@ import pandas as pd
 import streamlit as st
 
 from app import ui
-from yellow.decision import CLOSE, LEAVE, OFF, SEASON, verdict
+from yellow.decision import CLOSE, LEAVE, OFF, verdict
 from yellow.words import one_in
 
 ANY = "All competitions"
@@ -38,7 +38,7 @@ def label(i):
 i = st.selectbox("Player (type a name or team to search)", options, format_func=label,
                  index=options.index(first[0]) if len(first) else 0)
 r = d.loc[i]
-gap = st.session_state.gap / SEASON
+gap = ui.gap()
 v = verdict(r.even_low, r.even_high, gap)
 did = "took him off" if r.taken_off else "left him on"
 agrees = (v == OFF) == bool(r.taken_off)
@@ -54,7 +54,7 @@ with left:
       <dt>Half-time score</dt><dd>{r.team} {r.ht_for}, {r.opponent} {r.ht_against}</dd>
       <dt>The manager</dt><dd>{did.capitalize()}{f" for {r.replacement}" if r.taken_off else ""}</dd></dl>""")
     ui.gap_input()
-    st.html('<p class="note">Nobody outside the club knows how good the replacement was, so set that yourself.</p>')
+    st.html('<p class="note">These numbers are yours to set. They don\'t change when you pick another player, so look up both players first.</p>')
     if st.toggle("Show what happened next"):
         if pd.notna(r.second_yellow_minute):
             next_ = f"He got a second yellow in minute {int(r.second_yellow_minute) + 1}."
@@ -67,7 +67,7 @@ with left:
         st.markdown(f"{next_} It finished {r.home} {r.home_score}, {r.away} {r.away_score}. "
                     "One result doesn't make the decision right or wrong.")
 with right:
-    even = f"{r.even * SEASON:.1f} goals a season"
+    even = f"{r.even:.3f} goals per 90"
     why = f"The manager {did}. "
     if v == CLOSE:
         why += f"With this replacement it could go either way: the break-even is about {even}."
@@ -84,5 +84,5 @@ table = table.reindex(index=["Left on", "Taken off"], columns=[LEAVE, CLOSE, OFF
 st.markdown("\n".join(["| Manager | " + " | ".join(f"Tool: {c[0].lower() + c[1:]}" for c in table.columns) + " |",
                        "|---|---:|---:|---:|"]
                       + [f"| {k} | " + " | ".join(f"{n:,}" for n in row) + " |" for k, row in zip(table.index, table.values)]))
-st.html(f'<p class="note">This assumes every replacement was {st.session_state.gap:.1f} goals a season worse. '
-        'Move the slider to see how much the answer depends on that.</p>')
+st.html(f'<p class="note">This assumes every replacement was {ui.describe_gap(gap)}. '
+        'Change the numbers above to see how much the answer depends on that.</p>')

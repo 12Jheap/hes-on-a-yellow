@@ -15,7 +15,7 @@ a, b = st.columns(2, gap="large")
 a.markdown("**What the risk costs**\n\nThe chance of a second yellow, multiplied by what a team loses by playing "
            "the rest of the match with ten.")
 b.markdown("**What the replacement costs**\n\nHow much worse the team is with the substitute, for the rest of "
-           "the match. You set this, because public data can't measure it well.")
+           "the match. This is the difference in goals + assists per 90, plus any extra goals you expect to concede.")
 
 st.header("What the data says")
 st.markdown(f"""
@@ -57,6 +57,7 @@ st.header("What it can't tell you")
 st.markdown(f"""
 - **Managers may already take off the riskiest players.** The real risk of leaving a player on could be higher than the data shows.
 - **A booked player may hold back.** Booked players commit {-f['second_half_fouls']['change']:.0%} fewer fouls after half-time. If that caution hurts the team, it isn't counted here.
+- **Goals and assists are a rough guide to quality.** They miss defending, pressing and passing. They can also overstate a gap, because one goal can count for two players.
 - **It doesn't know the match-up.** A centre-back facing a quick winger could be a much bigger risk than the average.
 - **It ignores suspensions.** A red card also costs future matches.
 - **It can't say which period fits your league.** The only full seasons of men's top-league football in the data are from 2015/16. If you coach at that level, try both settings under "Base the risk on".
