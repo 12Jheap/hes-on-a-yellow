@@ -1,0 +1,136 @@
+{
+ "planned": {
+  "alpha": 100,
+  "trained_on": 266,
+  "matches": 979,
+  "second_yellows": 47,
+  "expected_model": 75.99624788737273,
+  "expected_baseline": 77.3319072587122,
+  "actual_over_expected": 0.6184515855263606,
+  "actual_over_expected_range": [
+   0.4470343639631938,
+   0.8118139936349592
+  ],
+  "log_loss_model": 0.01863226417822837,
+  "log_loss_baseline": 0.018684029210229897,
+  "gain_pct": 0.277054972560117,
+  "gain_range_pct": [
+   -0.11528290708771284,
+   0.7305726437481278
+  ],
+  "gain_share_positive": 0.9095,
+  "ranking": 0.5691329887243449,
+  "calibration": [
+   {
+    "expected": 0.0037355083399701946,
+    "actual": 0.0021200464525733833,
+    "events": 9
+   },
+   {
+    "expected": 0.003999753203812541,
+    "actual": 0.0024764809355994886,
+    "events": 11
+   },
+   {
+    "expected": 0.004279662705075697,
+    "actual": 0.0019839738997211413,
+    "events": 9
+   },
+   {
+    "expected": 0.004992835694341675,
+    "actual": 0.003914549728917431,
+    "events": 18
+   }
+  ],
+  "beats_baseline": true
+ },
+ "with_era": {
+  "alpha": 30,
+  "trained_on": 266,
+  "matches": 979,
+  "second_yellows": 47,
+  "expected_model": 46.428057782916106,
+  "expected_baseline": 47.77399757883548,
+  "actual_over_expected": 1.012318891730473,
+  "actual_over_expected_range": [
+   0.7316917499391514,
+   1.3292309464283285
+  ],
+  "log_loss_model": 0.018265703741496404,
+  "log_loss_baseline": 0.018294196744929266,
+  "gain_pct": 0.15574886304182695,
+  "gain_range_pct": [
+   -0.4150577934074494,
+   0.7426915019011496
+  ],
+  "gain_share_positive": 0.718,
+  "ranking": 0.5711083096464208,
+  "calibration": [
+   {
+    "expected": 0.002130571218074416,
+    "actual": 0.002130285079483303,
+    "events": 9
+   },
+   {
+    "expected": 0.0024097341616340306,
+    "actual": 0.0018326878199567487,
+    "events": 8
+   },
+   {
+    "expected": 0.00264732022701663,
+    "actual": 0.002835380017259467,
+    "events": 13
+   },
+   {
+    "expected": 0.0031786571309016386,
+    "actual": 0.003658531336396935,
+    "events": 17
+   }
+  ],
+  "beats_baseline": true
+ },
+ "cross_validated": {
+  "alpha": 100,
+  "matches": 3347,
+  "second_yellows": 313,
+  "expected_model": 313.1978335091294,
+  "expected_baseline": 312.9242069906344,
+  "actual_over_expected": 0.9993683433026569,
+  "actual_over_expected_range": [
+   0.8868840523680297,
+   1.1075839095618663
+  ],
+  "log_loss_model": 0.025625635637189247,
+  "log_loss_baseline": 0.025679340170859946,
+  "gain_pct": 0.20913517759169958,
+  "gain_range_pct": [
+   -0.007820294582173579,
+   0.44334953442188213
+  ],
+  "gain_share_positive": 0.969,
+  "ranking": 0.5921145897755382,
+  "calibration": [
+   {
+    "expected": 0.002424803345468796,
+    "actual": 0.0024115456768522094,
+    "events": 48
+   },
+   {
+    "expected": 0.0032535196267495133,
+    "actual": 0.0034960756550771756,
+    "events": 70
+   },
+   {
+    "expected": 0.0046041875472865755,
+    "actual": 0.004343115676246103,
+    "events": 85
+   },
+   {
+    "expected": 0.005588899938295868,
+    "actual": 0.005605153616028973,
+    "events": 110
+   }
+  ],
+  "beats_baseline": true
+ }
+}

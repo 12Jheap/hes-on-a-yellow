@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+# ~1.1 GB of raw StatsBomb events; rebuilt by `python -m pipeline.download`
+data/raw/
+# Extracts of StatsBomb data. Their user agreement does not allow passing the data on.
+data/interim/
+.streamlit/secrets.toml
+.DS_Store
